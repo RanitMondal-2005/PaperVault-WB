@@ -37,7 +37,7 @@ function setupStreamHint(collegeSelect, hintElement) {
 // ──--------------- JS STREAM FILTER ──---------------------
 
 // Filters the stream dropdown based on the selected college.
-// Each stream <option> must have a data-college="collegeId" attribute via HTML.
+// Each stream <option> have a data-college="collegeId" custom-attribute via HTML.
 function applyStreamFilter(collegeSelect, streamSelect) {
     if (!collegeSelect || !streamSelect) return;
 
@@ -52,7 +52,14 @@ function applyStreamFilter(collegeSelect, streamSelect) {
             if (!option.value) return;
 
             // Check if the stream belongs to the selected college (or show all if no college is picked)
-            const belongsToSelectedCollege = !selectedCollegeId || option.dataset.college === selectedCollegeId;// it contains True or False
+            if (!selectedCollegeId) {
+                belongsToSelectedCollege = true; // when no college is selected yet (so all options are allowed,
+            } else if (option.dataset.college === selectedCollegeId) {
+              // event.target.dataset is a built-in JavaScript object that lets you read and write custom data-* attributes on the HTML element that triggered an event
+                belongsToSelectedCollege = true;
+            } else {
+                belongsToSelectedCollege = false;
+            }
 
             // Toggle option
             if (belongsToSelectedCollege) {
