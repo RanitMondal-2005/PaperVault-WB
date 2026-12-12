@@ -18,9 +18,9 @@ if env_path.exists():
 SECRET_KEY = os.environ.get('SECRET_KEY') # Secret Key is kept in .env file
 
 # SECURITY WARNING: don't run with debug=True turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')]
 
 
 # Application definition
@@ -109,6 +109,7 @@ USE_TZ = True
 import os
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -129,3 +130,4 @@ MESSAGE_TAGS = {
 # ----- Integrating AI -----
 # Putting the API key in .env file
 OPENROUTER_API_KEY = os.environ.get('OPENROUTER_API_KEY', '')
+OPENROUTER_MODEL = os.environ.get('OPENROUTER_MODEL', 'poolside/laguna-xs-2.1:free')
