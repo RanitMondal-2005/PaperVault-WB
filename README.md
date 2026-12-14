@@ -19,13 +19,11 @@
 
 No login required for students. Faculty members can register, get verified, and start contributing.
 
-> Currently serving **12+ institutions** across West Bengal — and growing.
-
 ---
 
 ## 🌐 Live URL
 
-🔗 **[https://ranitmondal.pythonanywhere.com](https://ranitmondal.pythonanywhere.com)**
+🔗 **[https://papervaultwb.pythonanywhere.com/](https://papervaultwb.pythonanywhere.com/)**
 
 ---
 
@@ -197,7 +195,6 @@ This project is licensed under the MIT License.
 ---
 
 <div align="center">
-  <p>🔗 <strong><a href="https://ranitmondal.pythonanywhere.com">Visit PaperVault WB</a></strong></p>
+  <p>🔗 <strong><a href="https://papervaultwb.pythonanywhere.com/">Visit PaperVault WB</a></strong></p>
   <p>Built with ❤️ for West Bengal students</p>
-  <p><strong>Free forever. Verified always.</strong></p>
 </div>
