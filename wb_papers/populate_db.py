@@ -1,206 +1,52 @@
 import os
 import django
 
+COMMON_STREAMS = [
+    'Computer Science & Engineering',
+    'Information Technology',
+    'Electronics & Communication Engineering',
+    'Mechanical Engineering',
+    'Civil Engineering',
+    'Electrical Engineering',
+]
+IEM_UEM_EXTRA = [
+    'CSE (AI/ML)', 'CSE (IoT)', 'CSE (DS)',
+    'Electrical and Electronics Engineering', 'Biotechnology',
+]
+
+# (name, university type, extra streams)
+COLLEGES = [
+    ('Maulana Abul Kalam Azad University of Tech (MAKAUT)', 'MAKAUT', ['CSE (AI/ML)']),
+    ('JIS University', 'AUTONOMOUS', []),
+    ('Jadavpur University', 'JU', []),
+    ('Kalyani Government Engineering College', 'MAKAUT', []),
+    ('Heritage Institute of Technology', 'AUTONOMOUS', []),
+    ('Institute of Engineering and Management', 'AUTONOMOUS', IEM_UEM_EXTRA),
+    ('Techno Main Salt Lake', 'MAKAUT', []),
+    ('University of Calcutta', 'CU', []),
+    ('Adamas University', 'AUTONOMOUS', []),
+    ('Jalpaiguri Government Engineering College', 'MAKAUT', []),
+    ('University of Engineering & Management', 'AUTONOMOUS', IEM_UEM_EXTRA),
+    ('Techno India University', 'AUTONOMOUS', []),
+]
+
+
 def populate():
     from colleges.models import College, Stream
 
-    colleges_data = [
-        {
-            'name': 'Maulana Abul Kalam Azad University of Tech (MAKAUT)',
-            'slug': 'makaut-main',
-            'uni': 'MAKAUT',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-                'CSE (AI/ML)',
-            ]
-        },
-        {
-            'name': 'JIS University',
-            'slug': 'jis-uni',
-            'uni': 'AUTONOMOUS',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-                'CSE (AI/ML)',
-                'CSE (DS)',
-            ]
-        },
-        {
-            'name': 'Jadavpur University',
-            'slug': 'ju',
-            'uni': 'JU',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-            ]
-        },
-        {
-            'name': 'Kalyani Government Engineering College',
-            'slug': 'kgec',
-            'uni': 'MAKAUT',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-            ]
-        },
-        {
-            'name': 'Heritage Institute of Technology',
-            'slug': 'hitk',
-            'uni': 'AUTONOMOUS',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-                'Chemical Engineering',
-            ]
-        },
-        {
-            'name': 'Institute of Engineering and Management',
-            'slug': 'iem',
-            'uni': 'AUTONOMOUS',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-                'CSE (AI/ML)',
-                'CSE (IoT)',
-                'CSE (DS)',
-                'Electrical and Electronics Engineering',
-                'Biotechnology',
-
-            ]
-        },
-        {
-            'name': 'Techno Main Salt Lake',
-            'slug': 'tiu',
-            'uni': 'MAKAUT',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-                'Electrical and Electronics Engineering',
-            ]
-        },
-        {
-            'name': 'University of Calcutta',
-            'slug': 'cu',
-            'uni': 'CU',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-            ]
-        },
-        {
-            'name': 'Adamas University',
-            'slug': 'adamas',
-            'uni': 'AUTONOMOUS',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-
-            ]
-        },
-        {
-            'name': 'Jalpaiguri Government Engineering College',
-            'slug': 'jgec',
-            'uni': 'MAKAUT',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-            ]
-        },
-        {
-            'name': 'University of Engineering & Management',
-            'slug': 'uem',
-            'uni': 'AUTONOMOUS',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-                'CSE (AI/ML)',
-                'CSE (IoT)',
-                'CSE (DS)',
-                'Electrical and Electronics Engineering',
-                'Biotechnology',
-            ]
-        },
-        {
-            'name': 'Techno India University',
-            'slug': 'techno',
-            'uni': 'AUTONOMOUS',
-            'streams': [
-                'Computer Science & Engineering',
-                'Information Technology',
-                'Electronics & Communication Engineering',
-                'Mechanical Engineering',
-                'Civil Engineering',
-                'Electrical Engineering',
-            ]
-        },
-    ]
-
-    for c_data in colleges_data:
+    for name, university, extra in COLLEGES:
         college, created = College.objects.get_or_create(
-            slug=c_data['slug'],
-            defaults={'name': c_data['name'], 'university': c_data['uni']}
+            name=name, defaults={'university': university}
         )
-        if created:
-            print(f" Added: {college.name}")
-        else:
-            college.name = c_data['name']
-            college.university = c_data['uni']
-            college.save()
-            print(f" Updated: {college.name}")
+        print(f"{'Added' if created else 'Exists'}: {college.name}")
 
-        for s_name in c_data['streams']:
-            _, s_created = Stream.objects.get_or_create(college=college, name=s_name)
-            if s_created:
-                print(f"   + {s_name}")
+        for stream_name in COMMON_STREAMS + extra:
+            Stream.objects.get_or_create(college=college, name=stream_name)
+
 
 if __name__ == '__main__':
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'wb_papers.settings')
     django.setup()
     populate()
     from colleges.models import College, Stream
-    print(f"\n Done! Colleges: {College.objects.count()}, Streams: {Stream.objects.count()}")
+    print(f"Done. Colleges: {College.objects.count()}, Streams: {Stream.objects.count()}")
